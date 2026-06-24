@@ -1,0 +1,25 @@
+<header class="header">
+  <div class="container header-container">
+    <div class="logo">
+      <a routerLink="/home">Reservaciones</a>
+    </div>
+    
+    <nav class="nav-links" *ngIf="authService.isAuthenticated()">
+      <a routerLink="/home" routerLinkActive="active">Inicio</a>
+      <a routerLink="/cuartos" routerLinkActive="active">Cuartos</a>
+      <a routerLink="/reservaciones" routerLinkActive="active">Reservaciones</a>
+    </nav>
+    
+    <div class="user-info" *ngIf="authService.isAuthenticated(); else noAuth">
+      <span class="username">{{ authService.getUsuarioActual()?.username }}</span>
+      <span class="role badge" *ngIf="authService.isAdmin()">ADMIN</span>
+      <span class="role badge" *ngIf="!authService.isAdmin()">USER</span>
+      <button class="btn btn-secondary btn-sm" (click)="logout()">Cerrar sesión</button>
+    </div>
+    <ng-template #noAuth>
+      <div class="user-info">
+        <a routerLink="/login" class="btn btn-primary btn-sm">Iniciar sesión</a>
+      </div>
+    </ng-template>
+  </div>
+</header>

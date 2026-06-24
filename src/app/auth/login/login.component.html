@@ -1,0 +1,52 @@
+<div class="login-container">
+  <div class="card login-card">
+    <div class="text-center mb-4">
+      <h2 class="title">Reservaciones</h2>
+      <p class="subtitle text-muted">Gestiona cuartos y reservaciones de forma simple</p>
+    </div>
+
+    <div class="alert alert-danger" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="username">Usuario</label>
+        <input 
+          type="text" 
+          id="username" 
+          formControlName="username" 
+          placeholder="Ingresa tu usuario"
+          autocomplete="username">
+        <div class="error-text" *ngIf="loginForm.get('username')?.invalid && loginForm.get('username')?.touched">
+          El usuario es requerido.
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Contraseña</label>
+        <input 
+          type="password" 
+          id="password" 
+          formControlName="password" 
+          placeholder="Ingresa tu contraseña"
+          autocomplete="current-password">
+        <div class="error-text" *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+          La contraseña es requerida.
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block mt-2" [disabled]="loginForm.invalid || isLoading">
+        {{ isLoading ? 'Iniciando sesión...' : 'Iniciar Sesión' }}
+      </button>
+    </form>
+
+    <div class="test-credentials mt-4 text-center">
+      <p class="text-muted" style="font-size: 0.9rem;">Credenciales de prueba:</p>
+      <div class="btn-group">
+        <button type="button" class="btn btn-secondary btn-sm" (click)="fillAdmin()">Usar Admin</button>
+        <button type="button" class="btn btn-secondary btn-sm" (click)="fillUser()">Usar User</button>
+      </div>
+    </div>
+  </div>
+</div>

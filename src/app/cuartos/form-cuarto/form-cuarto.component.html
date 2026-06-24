@@ -1,0 +1,48 @@
+<div class="card form-card">
+  <h3>{{ cuartoAEditar ? 'Editar Cuarto' : 'Nuevo Cuarto' }}</h3>
+  
+  <form [formGroup]="cuartoForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="numero">Número del Cuarto</label>
+      <input type="number" id="numero" formControlName="numero" placeholder="Ej. 101">
+      <div class="error-text" *ngIf="cuartoForm.get('numero')?.invalid && cuartoForm.get('numero')?.touched">
+        El número es requerido y debe ser mayor a 0.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="tipo">Tipo</label>
+      <select id="tipo" formControlName="tipo">
+        <option value="" disabled>Seleccione un tipo</option>
+        <option value="Sencilla">Sencilla</option>
+        <option value="Doble">Doble</option>
+        <option value="Suite">Suite</option>
+        <option value="Presidencial">Presidencial</option>
+      </select>
+      <div class="error-text" *ngIf="cuartoForm.get('tipo')?.invalid && cuartoForm.get('tipo')?.touched">
+        El tipo es requerido.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="precio">Precio por noche ($)</label>
+      <input type="number" id="precio" formControlName="precio" placeholder="Ej. 500" step="0.01">
+      <div class="error-text" *ngIf="cuartoForm.get('precio')?.invalid && cuartoForm.get('precio')?.touched">
+        El precio es requerido y debe ser mayor a 0.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="numeroCamas">Número de Camas</label>
+      <input type="number" id="numeroCamas" formControlName="numeroCamas" placeholder="Ej. 2">
+      <div class="error-text" *ngIf="cuartoForm.get('numeroCamas')?.invalid && cuartoForm.get('numeroCamas')?.touched">
+        El número de camas es requerido y debe ser mayor a 0.
+      </div>
+    </div>
+
+    <div class="form-actions mt-4">
+      <button type="submit" class="btn btn-primary" [disabled]="cuartoForm.invalid">Guardar</button>
+      <button type="button" class="btn btn-secondary" (click)="onCancel()">Cancelar</button>
+    </div>
+  </form>
+</div>

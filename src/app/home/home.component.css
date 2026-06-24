@@ -1,0 +1,21 @@
+.dashboard-cards {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.dashboard-card {
+  background-color: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  padding: 1.5rem;
+  width: 100%;
+  max-width: 300px;
+  text-align: left;
+}
+
+.dashboard-card h3 {
+  color: var(--secondary-color);
+  margin-top: 0;
+}

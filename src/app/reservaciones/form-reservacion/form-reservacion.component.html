@@ -1,0 +1,39 @@
+<div class="card form-card">
+  <h3>{{ reservacionAEditar ? 'Editar Fechas de Reservación' : 'Nueva Reservación' }}</h3>
+  
+  <form [formGroup]="reservacionForm" (ngSubmit)="onSubmit()">
+    <div class="form-group" *ngIf="!reservacionAEditar">
+      <label for="idCuarto">Cuarto</label>
+      <select id="idCuarto" formControlName="idCuarto">
+        <option value="null" disabled>Seleccione un cuarto disponible</option>
+        <option *ngFor="let cuarto of cuartosDisponibles" [value]="cuarto.id">
+          {{ cuarto.tipo }} - Hab. {{ cuarto.numero }} (${{ cuarto.precio }} / noche)
+        </option>
+      </select>
+      <div class="error-text" *ngIf="reservacionForm.get('idCuarto')?.invalid && reservacionForm.get('idCuarto')?.touched">
+        El cuarto es requerido.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="fechaEntrada">Fecha de Entrada</label>
+      <input type="date" id="fechaEntrada" formControlName="fechaEntrada">
+      <div class="error-text" *ngIf="reservacionForm.get('fechaEntrada')?.invalid && reservacionForm.get('fechaEntrada')?.touched">
+        La fecha de entrada es requerida.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="fechaSalida">Fecha de Salida</label>
+      <input type="date" id="fechaSalida" formControlName="fechaSalida">
+      <div class="error-text" *ngIf="reservacionForm.get('fechaSalida')?.invalid && reservacionForm.get('fechaSalida')?.touched">
+        La fecha de salida es requerida.
+      </div>
+    </div>
+
+    <div class="form-actions mt-4">
+      <button type="submit" class="btn btn-primary" [disabled]="reservacionForm.invalid">Guardar</button>
+      <button type="button" class="btn btn-secondary" (click)="onCancel()">Cancelar</button>
+    </div>
+  </form>
+</div>
